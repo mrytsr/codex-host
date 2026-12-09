@@ -264,7 +264,6 @@ function SettingsPanel({ rows, t, renderSlot, activeId, onSelect, onClose }: Pan
 export function SettingsRoot(props: SettingsRootComponentProps) {
   const {
     wide,
-    inline,
     reconnect,
     useConnectionState,
     useSections,
@@ -394,12 +393,11 @@ export function SettingsRoot(props: SettingsRootComponentProps) {
 
   return (
     <>
-      <div className={clsx(css.triggerRow, !wide && css.railRow, inline && css.inlineRow)}>
+      <div className={clsx(css.triggerRow, !wide && css.railRow)}>
         {renderSlot(
           "settings.launcher",
           {
             wide,
-            inline,
             settingsOpen: open,
             openSettings: actions.open,
             ...(shortcut?.keys.length
@@ -415,7 +413,7 @@ export function SettingsRoot(props: SettingsRootComponentProps) {
               <Tooltip disabled={open} label={t("trigger")} shortcutKeys={shortcut?.keys}>
                 <button
                   type="button"
-                  className={clsx(css.trigger, (!wide || inline) && css.rail)}
+                  className={clsx(css.trigger, !wide && css.rail)}
                   aria-label={t("trigger")}
                   aria-keyshortcuts={shortcut?.aria}
                   aria-haspopup="dialog"
@@ -424,7 +422,7 @@ export function SettingsRoot(props: SettingsRootComponentProps) {
                     actions.open();
                   }}
                 >
-                  {renderSlot("settings.trigger", { wide: wide && !inline })}
+                  {renderSlot("settings.trigger", { wide })}
                 </button>
               </Tooltip>
             ),
@@ -444,7 +442,7 @@ export function SettingsRoot(props: SettingsRootComponentProps) {
           onReconnect={reconnect}
         />
         <DesktopUpdateIndicator
-          wide={wide && !inline}
+          wide={wide}
           hidden={
             connectionIndicator !== undefined && desktopUpdate.presentation?.phase !== "installing"
           }
