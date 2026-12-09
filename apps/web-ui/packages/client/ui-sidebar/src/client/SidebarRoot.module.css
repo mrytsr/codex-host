@@ -265,6 +265,15 @@
   overflow: visible;
 }
 
+/* Phone drawer: the settings seat rides the logo row beside the toggle as a
+   compact icon trigger (the occupant renders its own 36px rail-style button). */
+.logoSettings {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
 /* Brand group (figma I133:7632): the full wordmark rides the text ink
    (figma flows: the main-screen instance is black; blue is brand
    emphasis only). A button only in behavior (New Session shortcut): the
@@ -556,6 +565,14 @@
   .root:not(.collapsed) .newSession,
   .root:not(.collapsed) .panelRow {
     min-height: 44px;
+  }
+
+  /* The phone drawer logo row rides inside a 44px strip; give the 28px
+     panel toggle the full strip so coarse pointers get a 44px target
+     without overlapping the settings seat next to it. */
+  .logoRow .iconButton.toggle {
+    width: 44px;
+    height: 44px;
   }
 }
 
