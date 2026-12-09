@@ -569,7 +569,6 @@ function SessionTree({
 }: SessionTreeProps) {
   const threadView = useThreadTreeView();
   const phoneSidebar = usePhoneSidebar();
-  const phone = phoneSidebar !== null;
   const panelActive = usePanelInfo((info) => info.activePanelId !== null);
   const statuses = useSessionStatus((s) => s);
   const current =
@@ -829,7 +828,7 @@ function SessionTree({
   const sessionWindow = (group: GroupNode) =>
     sidebarWindow(
       group.sessions,
-      sessionLimits[group.key] ?? (phone ? Number.POSITIVE_INFINITY : GROUP_INITIAL_ROWS),
+      sessionLimits[group.key] ?? GROUP_INITIAL_ROWS,
       current,
       revealSessionId,
       { keepPinned: group.key !== UNGROUPED_KEY },
@@ -952,10 +951,7 @@ function SessionTree({
   // shows the same rows a first visit does.
   const toggleGroup = (group: GroupNode): void => {
     if (group.expanded) {
-      setSessionLimits((limits) => ({
-        ...limits,
-        [group.key]: phone ? Number.POSITIVE_INFINITY : GROUP_INITIAL_ROWS,
-      }));
+      setSessionLimits((limits) => ({ ...limits, [group.key]: GROUP_INITIAL_ROWS }));
     }
     setGroupExpanded(group.key, !group.expanded);
   };
@@ -1025,7 +1021,7 @@ function SessionTree({
         ? recentSidebarWindow(
             group.sessions,
             rowState.archivedFilter === "only" ? [] : recentGroupRooms,
-            sessionLimits[group.key] ?? (phone ? Number.POSITIVE_INFINITY : GROUP_INITIAL_ROWS),
+            sessionLimits[group.key] ?? GROUP_INITIAL_ROWS,
             current,
             revealSessionId,
           )
@@ -1471,7 +1467,6 @@ function SessionTree({
                 }
                 workspaceHistory={history}
                 workspaceId={pagedWorkspace ? workspaceId : undefined}
-                autoLoad={phone}
                 fillWorkspace={
                   localWorkspace &&
                   workspaceReady &&
@@ -1935,8 +1930,6 @@ function FlatList({
   const panelActive = usePanelInfo((info) => info.activePanelId !== null);
   const statuses = useSessionStatus((s) => s);
   const threadView = useThreadTreeView();
-  const phoneSidebar = usePhoneSidebar();
-  const phone = phoneSidebar !== null;
   const hiddenGroupMemberIds = useMemo(
     () =>
       rowState.archivedFilter === "only"
@@ -2315,10 +2308,9 @@ function FlatList({
             hiddenCount={visible.hiddenCount}
             hasMore={list.hasMore}
             loading={list.loading}
-            autoLoad={phone}
             expanded={limit > SIDEBAR_PAGE_ROWS}
             expand={() => setLimit(limit + SIDEBAR_PAGE_ROWS)}
-            collapse={!phone && hasOverflow ? () => setLimit(SIDEBAR_PAGE_ROWS) : undefined}
+            collapse={hasOverflow ? () => setLimit(SIDEBAR_PAGE_ROWS) : undefined}
             loadMoreSessions={loadMoreSessions}
             t={t}
           />
@@ -2516,7 +2508,6 @@ function WorkspaceBrowserContent({
 }: WorkspaceBrowserProps) {
   const home = useHostInfo((info) => info.home);
   const phoneSidebar = usePhoneSidebar();
-  const phone = phoneSidebar !== null;
   const shortcuts = useShortcuts((rows) => rows);
   const searchShortcut = shortcuts.find((row) => row.id === "session.search");
   const activityShortcut = shortcuts.find((row) => row.id === "session.activityView");
@@ -3890,7 +3881,7 @@ function WorkspaceBrowserContent({
           ) : groupBy === "flat" ? (
             <FlatList
               {...scrollBinding}
-              limit={phone ? Number.POSITIVE_INFINITY : flatLimit}
+              limit={flatLimit}
               setLimit={setFlatLimit}
               loadMoreSessions={loadMoreSessions}
               usePanelInfo={usePanelInfo}
@@ -3931,7 +3922,7 @@ function WorkspaceBrowserContent({
               {...scrollBinding}
               sessionLimits={sessionLimits}
               setSessionLimits={setSessionLimits}
-              allWorkspacesShown={phone || allWorkspacesShown}
+              allWorkspacesShown={allWorkspacesShown}
               setAllWorkspacesShown={setAllWorkspacesShown}
               loadMoreSessions={loadMoreSessions}
               usePanelInfo={usePanelInfo}
