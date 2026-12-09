@@ -63,6 +63,7 @@ fn main() {
                 "window_zoom_step",
                 "window_zoom_set",
                 "shortcut_recording_set",
+                "startup_diagnostic_report",
                 "notification_get_state",
                 "notification_request_permission",
                 "notification_set_enabled",
@@ -75,6 +76,11 @@ fn main() {
                 "open_codex_desktop",
                 "extension_window_drag",
                 "extension_window_hit_regions",
+                "sidebar_browser_ensure",
+                "sidebar_browser_navigate",
+                "sidebar_browser_set_bounds",
+                "sidebar_browser_nav_action",
+                "sidebar_browser_close",
             ])),
     )
     .expect("build Tauri desktop shell");
