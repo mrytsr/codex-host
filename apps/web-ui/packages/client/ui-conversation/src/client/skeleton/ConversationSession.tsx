@@ -246,12 +246,7 @@ export function ConversationSessionHeader({
             </div>
           </>
         )}
-        {hideChrome && (
-          <div className={css.titleCenter}>
-            {renderSlot("conversation.session.header.titleMenu", {})}
-            {titleNavigation}
-          </div>
-        )}
+        {hideChrome && <div className={css.titleCenter}>{titleNavigation}</div>}
         <div className={css.headerCorner} data-conversation-header-corner="">
           <span className={css.phoneTrailingAction}>{trailingAction}</span>
           {renderSlot("conversation.session.header.corner", {})}
